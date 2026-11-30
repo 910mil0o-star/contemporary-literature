@@ -1,2 +1,0 @@
-# contemporary-literature
-interactive storytelling
