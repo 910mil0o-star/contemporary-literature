@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Captain Kai and the Tide Compass</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game">
+
+    <!-- BACKGROUND: layers stacked behind everything. game.js changes data-bg -->
+    <div id="background" data-bg="harbor" aria-hidden="true">
+      <div class="orb"></div>
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="scenery"></div>
+      <div class="ground"></div>
+      <div class="effects"></div>
+    </div>
+
+    <!-- TITLE SCREEN -->
+    <section id="title-screen" class="screen">
+      <p class="tag">A free pirate adventure</p>
+      <h1>Kai<span>and the Tide Compass</span></h1>
+      <div class="menu">
+        <button id="btn-new" type="button">Set Sail</button>
+        <button id="btn-continue" type="button" hidden>Continue</button>
+        <button id="btn-gallery" type="button">Endings</button>
+      </div>
+      <p class="credit">An original story inspired by pirate adventure anime.</p>
+    </section>
+
+    <!-- STORY SCREEN -->
+    <section id="story-screen" class="screen" hidden>
+      <header class="topbar">
+        <button id="btn-home" type="button">Menu</button>
+        <button id="btn-log" type="button">Log</button>
+      </header>
+
+      <div id="stage">
+        <div id="portrait" hidden>
+          <div id="portrait-art"></div>
+        </div>
+      </div>
+
+      <div id="choices"></div>
+
+      <div id="dialogue" role="button" tabindex="0" aria-label="Continue the story">
+        <div id="speaker"></div>
+        <p id="text" aria-hidden="true"></p>
+        <p id="reader" class="sr-only" aria-live="polite"></p>
+        <span id="next-arrow" aria-hidden="true">▼</span>
+      </div>
+    </section>
+
+    <!-- POP-UP PANEL (used for the log, the endings list and ending screens) -->
+    <div id="panel" hidden>
+      <div class="panel-box" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <h2 id="panel-title"></h2>
+        <div id="panel-body"></div>
+        <div id="panel-buttons" class="menu"></div>
+      </div>
+    </div>
+
+    <div id="toast" role="status"></div>
+  </main>
+
+  <!-- story.js must load first because game.js uses its data -->
+  <script src="story.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
